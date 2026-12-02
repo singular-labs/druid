@@ -25,6 +25,22 @@ From the root of the repo, run following command:
 DOCKER_BUILDKIT=1 docker build -t apache/druid:tag -f distribution/docker/Dockerfile .
 ```
 
+### Java runtime
+
+The build stage uses the Maven 3.9 image tag with Java 11.
+
+The runtime base is `gcr.io/distroless/java17-debian13`, pinned by its
+multi-platform index digest in `Dockerfile`. It contains Temurin
+`17.0.21.1+2`, which fixes [CVE-2026-114938](https://adoptium.net/news/2026/11/temurin-november-2026-cspu-java4shell).
+Druid remains on version 30.0.0.
+
+When updating the base, verify the Java 17 build for each target platform and
+update the index digest. Verify the Java version in the final Druid image too:
+
+```bash
+docker run --rm --entrypoint java apache/druid:tag -version
+```
+
 ### Building images on Apple M1/M2
 To build images on Apple M1/M2, you need to follow the instructions in this section.
 
