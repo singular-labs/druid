@@ -27,7 +27,7 @@ DOCKER_BUILDKIT=1 docker build -t apache/druid:tag -f distribution/docker/Docker
 
 ### Java runtime
 
-The build stage uses a digest-pinned Maven 3.9 image with Java 11.
+The build stage uses the Maven 3.9 image tag with Java 11.
 
 The runtime base is `gcr.io/distroless/java17-debian13`, pinned by its
 multi-platform index digest in `Dockerfile`. It contains Temurin
