@@ -27,6 +27,8 @@ DOCKER_BUILDKIT=1 docker build -t apache/druid:tag -f distribution/docker/Docker
 
 ### Java runtime
 
+The build stage uses a digest-pinned Maven 3.9 image with Java 11.
+
 The runtime base is `gcr.io/distroless/java17-debian13`, pinned by its
 multi-platform index digest in `Dockerfile`. It contains Temurin
 `17.0.21.1+2`, which fixes [CVE-2026-114938](https://adoptium.net/news/2026/11/temurin-november-2026-cspu-java4shell).
