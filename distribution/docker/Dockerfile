@@ -17,13 +17,11 @@
 # under the License.
 #
 
-ARG JDK_VERSION=17
-
 # The platform is explicitly specified as x64 to build the Druid distribution.
 # This is because it's not able to build the distribution on arm64 due to dependency problem of web-console. See: https://github.com/apache/druid/issues/13012
 # Since only java jars are shipped in the final image, it's OK to build the distribution on x64.
 # Once the web-console dependency problem is resolved, we can remove the --platform directive.
-FROM --platform=linux/amd64 maven:3.8.6-jdk-11-slim as builder
+FROM --platform=linux/amd64 maven:3.9-eclipse-temurin-11 as builder
 
 # Rebuild from source in this stage
 # This can be unset if the tarball was already built outside of Docker
@@ -68,7 +66,8 @@ RUN if [ "$TARGETARCH" = "arm64" ]; then \
 
 FROM busybox:1.35.0-glibc as busybox
 
-FROM gcr.io/distroless/java$JDK_VERSION-debian12
+# Temurin 17.0.21.1+2 fixes CVE-2026-114938; pin the multi-platform index.
+FROM gcr.io/distroless/java17-debian13@sha256:2e4bb3225d6b8a263fab9153e6dfcdc20dc596ae31e5ec631c485ea7952285ff
 LABEL maintainer="Apache Druid Developers <dev@druid.apache.org>"
 
 COPY --from=busybox /bin/busybox /busybox/busybox
